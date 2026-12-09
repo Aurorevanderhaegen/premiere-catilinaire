@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escape Game — La Conjuration de Catilina (Cicéron)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg-dark: #16090c;
+    --bg-card: #281116;
+    --bg-card-light: #3a1920;
+    --gold: #d4af37;
+    --gold-light: #f3d46e;
+    --crimson: #8b1e2f;
+    --crimson-bright: #b8293d;
+    --marble: #f7f3eb;
+    --text-muted: #d6c3c7;
+    --success: #2ecc71;
+    --danger: #ff5e57;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at top, #2c1016, #0a0405);
+    color: var(--marble);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 440px;
+    min-height: 780px;
+    max-height: 94vh;
+    background: linear-gradient(180deg, var(--bg-dark) 0%, #1f0d11 100%);
+    border: 2px solid rgba(212, 175, 55, 0.4);
+    border-radius: 30px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 0 24px rgba(212, 175, 55, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px 10px;
+    background: rgba(22, 9, 12, 0.95);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    z-index: 10;
+  }
+
+  .app-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    background: var(--bg-card);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: var(--marble);
+    border-radius: 10px;
+    padding: 5px 9px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--bg-card-light);
+    border-color: var(--gold);
+  }
+
+  .status-strip {
+    padding: 9px 16px;
+    background: rgba(40, 17, 22, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    gap: 8px;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 4px;
+  }
+
+  .dot {
+    width: 14px;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.16);
+    transition: all 0.3s ease;
+  }
+
+  .dot.active {
+    background: var(--gold);
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.7);
+  }
+
+  .dot.done {
+    background: var(--success);
+  }
+
+  .code-tracker {
+    display
